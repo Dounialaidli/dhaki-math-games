@@ -1,0 +1,759 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مغامرة الأعداد مع ذكي — Digital Studio by Dounia</title>
+  <!-- تحميل خط Cairo العربي المناسب للأطفال وتصميم الواجهات التعليمية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS لتسهيل الاستجابة والمرونة عبر جميع الشاشات -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brandPurple: {
+              dark: '#2A1448',
+              main: '#4B2182',
+              light: '#6D3BB0',
+              soft: '#F3ECFC',
+            },
+            brandGold: {
+              dark: '#9A6B12',
+              main: '#D4A024',
+              light: '#F7DF8A',
+              cream: '#FFFBEB',
+            },
+            brandCream: '#FDF9F0',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* تنسيقات مخصصة لتعزيز الطابع الطفولي والهوية البنفسجية والذهبية */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FDF9F0;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(212, 160, 36, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 88% 20%, rgba(75, 33, 130, 0.11) 0%, transparent 35%),
+        radial-gradient(circle at 50% 95%, rgba(212, 160, 36, 0.12) 0%, transparent 40%);
+      color: #2A1448;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* حركة طفولية هادئة للروبوت "ذكي" */
+    @keyframes floatRobot {
+      0%, 100% {
+        transform: translateY(0px) rotate(-1.5deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(1.5deg);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .robot-float {
+      animation: floatRobot 3.2s ease-in-out infinite;
+    }
+
+    .pop-in {
+      animation: popIn 0.35s ease-out forwards;
+    }
+
+    .shake-gentle {
+      animation: gentleShake 0.35s ease-in-out;
+    }
+
+    /* أزرار الاختيارات التفاعلية */
+    .option-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(75, 33, 130, 0.14);
+      border-color: #4B2182;
+      background-color: #F8F3FF;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    /* ذيل فقاعة حوار "ذكي" */
+    .speech-bubble {
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .speech-bubble::after {
+        content: '';
+        position: absolute;
+        top: 26px;
+        right: -12px;
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 12px solid #FFFFFF;
+      }
+    }
+
+    /* تنسيق الأرقام العربية/اللاتينية بوضوح للتلاميذ */
+    .num-highlight {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandGold-light selection:text-brandPurple-dark">
+  <!-- الحاوية الرئيسية للعبة -->
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
+
+    <!-- 1. الترويسة العليا: هوية الاستوديو + عنوان اللعبة + الروبوت "ذكي" -->
+    <header class="bg-gradient-to-l from-brandPurple-dark via-brandPurple-main to-brandPurple-light text-white rounded-3xl p-4 sm:p-6 shadow-xl border-2 border-brandGold-main/80 mb-5 relative overflow-hidden">
+      <!-- لمسات زخرفية ذهبية ناعمة -->
+      <div class="absolute -top-10 -left-10 w-36 h-36 rounded-full bg-brandGold-main/15 pointer-events-none"></div>
+      <div class="absolute -bottom-12 right-12 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-right space-y-1.5">
+          <!-- شارة الاستوديو -->
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-brandGold-light/50 rounded-full px-3.5 py-1 text-xs sm:text-sm font-bold text-brandGold-light">
+            <span>✦</span>
+            <span>Digital Studio by Dounia</span>
+            <span>•</span>
+            <span>السنة الخامسة ابتدائي</span>
+          </div>
+
+          <!-- عنوان المغامرة -->
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-white">
+            مغامرة الأعداد مع <span class="text-brandGold-light">«ذكي»</span>
+            <span class="block sm:inline text-lg sm:text-2xl font-extrabold text-brandGold-cream/95">(إلى 999 999)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-purple-100/95 font-semibold">
+            اقرأ، فكّك، واكتشف أسرار الأعداد الكبيرة خطوة بخطوة بذكاء ومتعة!
+          </p>
+        </div>
+
+        <!-- شخصية الروبوت "ذكي" المرسومة بـ SVG -->
+        <div class="robot-float shrink-0 flex flex-col items-center">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-b from-white/20 to-white/5 border-2 border-brandGold-light/70 p-1.5 shadow-lg flex items-center justify-center">
+            <svg viewBox="0 0 140 140" class="w-full h-full" aria-label="الروبوت ذكي">
+              <!-- هوائي الروبوت -->
+              <line x1="70" y1="12" x2="70" y2="28" stroke="#F7DF8A" stroke-width="4" stroke-linecap="round" />
+              <circle cx="70" cy="11" r="7" fill="#F7DF8A" stroke="#D4A024" stroke-width="2" />
+
+              <!-- الرأس -->
+              <rect x="28" y="28" width="84" height="64" rx="22" fill="#FFFFFF" stroke="#D4A024" stroke-width="3.5" />
+              <!-- شاشة الوجه البنفسجية -->
+              <rect x="36" y="36" width="68" height="46" rx="15" fill="#2A1448" />
+
+              <!-- العينان -->
+              <circle id="robotLeftEye" cx="55" cy="57" r="8.5" fill="#67E8F9" />
+              <circle cx="52.5" cy="54.5" r="3" fill="#FFFFFF" />
+              <circle id="robotRightEye" cx="85" cy="57" r="8.5" fill="#67E8F9" />
+              <circle cx="82.5" cy="54.5" r="3" fill="#FFFFFF" />
+
+              <!-- ابتسامة ذكي -->
+              <path id="robotMouth" d="M 56 70 Q 70 80 84 70" fill="none" stroke="#F7DF8A" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- الأذنان الذهبيتان -->
+              <rect x="19" y="48" width="9" height="22" rx="4.5" fill="#D4A024" />
+              <rect x="112" y="48" width="9" height="22" rx="4.5" fill="#D4A024" />
+
+              <!-- الجسم -->
+              <rect x="38" y="96" width="64" height="34" rx="14" fill="#4B2182" stroke="#F7DF8A" stroke-width="3" />
+              <!-- شارة نجمة ذهبية على صدر ذكي -->
+              <polygon points="70,103 73,110 80.5,110.5 74.8,115.2 76.6,122.5 70,118.4 63.4,122.5 65.2,115.2 59.5,110.5 67,110" fill="#F7DF8A" />
+            </svg>
+          </div>
+          <span class="mt-1 text-xs font-extrabold bg-brandGold-main text-brandPurple-dark px-3 py-0.5 rounded-full shadow">
+            ذكي • مساعدك الذكي
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. شريط التقدم وعداد النجوم والنقاط -->
+    <section aria-label="تقدم اللاعب والنجوم" class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-brandGold-main/40 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <!-- رقم التحدي الحالي -->
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-brandPurple-soft text-brandPurple-main font-extrabold text-sm border border-brandPurple-main/20">
+            🎯
+          </span>
+          <div>
+            <p class="text-xs text-gray-500 font-bold">مرحلة التحدي</p>
+            <p id="challengeCounterText" class="text-sm sm:text-base font-extrabold text-brandPurple-dark">
+              السؤال 1 من 8
+            </p>
+          </div>
+        </div>
+
+        <!-- تصنيف المهارة الحالية -->
+        <span id="skillBadge" class="bg-brandPurple-soft text-brandPurple-main border border-brandPurple-main/20 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold">
+          قراءة وكتابة الأعداد
+        </span>
+
+        <!-- عداد النجوم والنقاط -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-brandGold-cream border border-brandGold-main/60 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
+            <span class="text-lg leading-none">⭐</span>
+            <span class="text-xs text-brandGold-dark font-bold">النجوم:</span>
+            <span id="starsCounter" class="text-sm sm:text-base font-black text-brandPurple-dark">0</span>
+          </div>
+          <div class="bg-brandPurple-soft border border-brandPurple-main/25 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
+            <span class="text-sm leading-none">🏆</span>
+            <span class="text-xs text-brandPurple-main font-bold">النقاط:</span>
+            <span id="scoreCounter" class="text-sm sm:text-base font-black text-brandPurple-dark">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط التقدم البصري -->
+      <div class="w-full h-3.5 bg-brandPurple-soft rounded-full overflow-hidden border border-brandPurple-main/15">
+        <div id="progressBarFill" class="h-full bg-gradient-to-l from-brandGold-main via-amber-400 to-brandPurple-main rounded-full transition-all duration-500 ease-out" style="width: 12.5%;"></div>
+      </div>
+    </section>
+
+    <!-- 3. منطقة السؤال والتفاعل الرئيسية -->
+    <main id="gameStage" class="space-y-5">
+      <!-- بطاقة السؤال -->
+      <article id="questionCard" class="pop-in bg-white rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-brandPurple-main/20">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="questionTypeLabel" class="text-xs font-extrabold uppercase tracking-wide bg-brandGold-cream text-brandGold-dark border border-brandGold-main/50 px-3 py-1 rounded-full">
+            تحدّي ذكي
+          </span>
+          <span class="text-xs font-bold text-gray-400">+10 نقاط و ⭐</span>
+        </div>
+
+        <!-- نص السؤال -->
+        <h2 id="questionPrompt" class="text-lg sm:text-2xl font-extrabold text-brandPurple-dark leading-relaxed mb-4">
+          جارٍ تحميل السؤال...
+        </h2>
+
+        <!-- بطاقة عرض العدد أو المعطيات عند الحاجة -->
+        <div id="numberShowcase" class="hidden mb-5 bg-gradient-to-l from-brandPurple-soft to-brandGold-cream border-2 border-dashed border-brandGold-main rounded-2xl p-4 text-center">
+          <div id="numberShowcaseValue" class="text-2xl sm:text-4xl font-black text-brandPurple-main num-highlight"></div>
+          <p id="numberShowcaseHint" class="text-xs sm:text-sm font-bold text-gray-600 mt-1"></p>
+        </div>
+
+        <!-- شبكة الخيارات -->
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-4">
+          <!-- تُملأ الخيارات برمجياً -->
+        </div>
+      </article>
+
+      <!-- فقاعة حوار وتغذية راجعة فورية مع "ذكي" -->
+      <section id="feedbackSection" class="speech-bubble bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-brandGold-main/60 transition-all duration-300">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIconBox" class="w-11 h-11 rounded-2xl bg-brandPurple-soft text-brandPurple-main flex items-center justify-center text-xl font-black shrink-0 border border-brandPurple-main/20">
+              💡
+            </div>
+            <div>
+              <p id="feedbackTitle" class="text-sm sm:text-base font-extrabold text-brandPurple-dark">
+                يقول لك «ذكي»:
+              </p>
+              <p id="feedbackMessage" class="text-sm sm:text-base text-gray-700 font-semibold leading-relaxed mt-0.5">
+                ركّز جيداً في منازل العدد (منزلة الآلاف ومنزلة الوحدات البسيطة)، ثم اختر الإجابة الصحيحة!
+              </p>
+            </div>
+          </div>
+
+          <!-- زر الانتقال للسؤال التالي (يظهر بعد الإجابة) -->
+          <button
+            id="nextQuestionBtn"
+            type="button"
+            onclick="handleNextQuestion()"
+            class="hidden w-full sm:w-auto shrink-0 bg-gradient-to-l from-brandPurple-main to-brandPurple-dark hover:from-brandPurple-dark hover:to-brandPurple-main text-white font-extrabold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md border-b-4 border-brandGold-main transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+          >
+            السؤال التالي ←
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. بطاقة الختام والاحتفال بالنجوم (تظهر عند إنهاء جميع التحديات) -->
+    <section id="completionCard" class="hidden pop-in bg-white rounded-3xl p-6 sm:p-9 shadow-xl border-2 border-brandGold-main text-center space-y-5">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-brandGold-cream border-2 border-brandGold-main text-4xl shadow-sm mx-auto">
+        🏅
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="inline-block bg-brandPurple-soft text-brandPurple-main text-xs sm:text-sm font-extrabold px-4 py-1 rounded-full">
+          أحسنت يا بطل السنة الخامسة!
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-brandPurple-dark">
+          أنهيت مغامرة الأعداد مع «ذكي»!
+        </h2>
+        <p id="completionSummaryText" class="text-sm sm:text-base text-gray-600 font-semibold max-w-xl mx-auto leading-relaxed">
+          لقد تدربت على قراءة الأعداد وتفكيكها والتمييز بين رقم الآلاف وعدد الآلاف ومقارنة الأعداد حتى 999 999.
+        </p>
+      </div>
+
+      <!-- عرض النجوم والنقاط النهائية -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-5 max-w-md mx-auto">
+        <div class="bg-brandGold-cream border-2 border-brandGold-main/70 rounded-2xl p-4">
+          <div class="text-2xl mb-1">⭐</div>
+          <p class="text-xs font-bold text-brandGold-dark">النجوم المكتسبة</p>
+          <p id="finalStarsText" class="text-2xl sm:text-3xl font-black text-brandPurple-dark mt-0.5">0 / 8</p>
+        </div>
+        <div class="bg-brandPurple-soft border-2 border-brandPurple-main/25 rounded-2xl p-4">
+          <div class="text-2xl mb-1">🏆</div>
+          <p class="text-xs font-bold text-brandPurple-main">المجموع الكلي</p>
+          <p id="finalScoreText" class="text-2xl sm:text-3xl font-black text-brandPurple-dark mt-0.5">0 نقطة</p>
+        </div>
+      </div>
+
+      <!-- رسالة تشجيع من ذكي -->
+      <div class="bg-brandPurple-soft/70 border border-brandPurple-main/20 rounded-2xl p-4 max-w-xl mx-auto">
+        <p id="completionRobotNote" class="text-sm sm:text-base font-bold text-brandPurple-dark">
+          «ذكي»: فخور جداً بذكائك ومثابرتك! يمكنك إعادة اللعب لتحسين نتيجتك أو الانتقال إلى الدرس الموالي.
+        </p>
+      </div>
+
+      <!-- زر إعادة اللعب -->
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="restartGame()"
+          class="bg-gradient-to-l from-brandGold-main to-amber-500 hover:from-amber-500 hover:to-brandGold-main text-brandPurple-dark font-black text-base sm:text-lg px-8 py-3.5 rounded-2xl shadow-lg border-b-4 border-brandGold-dark transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+        >
+          🔄 العب المغامرة من جديد
+        </button>
+      </div>
+    </section>
+
+    <!-- تذييل بسيط يحمل هوية الاستوديو -->
+    <footer class="text-center text-xs sm:text-sm text-gray-500 font-semibold mt-6 pb-2">
+      <span>Digital Studio by Dounia</span> • <span>لعبة تعليمية تفاعلية — الأعداد إلى 999 999</span>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * مصفوفة أسئلة الدرس (منظمة وجاهزة للإضافة أو التعديل للدروس القادمة)
+     * =========================================================================
+     * كل عنصر في QUESTIONS يمثل تحدياً واحداً ويمكن لدنيا إضافة أسئلة جديدة
+     * بنفس البنية دون تغيير منطق اللعبة.
+     *
+     * الحقول:
+     * - id: رقم تعريفي فريد للسؤال
+     * - skill: اسم المهارة الظاهر في الشارة العلوية
+     * - typeLabel: نوع التحدي (قراءة وكتابة، تفكيك جمعي، تفكيك ضربي، رقم/عدد، مقارنة وترتيب...)
+     * - prompt: نص السؤال الموجه للتلميذ
+     * - showcaseNumber: عدد أو نص بارز يظهر في بطاقة العرض (اختياري)
+     * - showcaseHint: تلميح قصير تحت العدد المعروض (اختياري)
+     * - options: مصفوفة من 4 خيارات نصية (أو أرقام)
+     * - correctIndex: فهرس الإجابة الصحيحة (0 إلى 3)
+     * - explanation: شرح تشجيعي يوضّح لماذا الإجابة صحيحة
+     * - gentleHint: تلميح لطيف من "ذكي" عند اختيار إجابة غير صحيحة
+     */
+    const QUESTIONS = [
+      {
+        id: 1,
+        skill: 'قراءة وكتابة الأعداد',
+        typeLabel: 'قراءة عدد بالحروف',
+        prompt: 'كيف نقرأ العدد التالي بالاعتماد على منزلة الآلاف ومنزلة الوحدات البسيطة؟',
+        showcaseNumber: '345 218',
+        showcaseHint: 'منزلة الآلاف: 345 • منزلة الوحدات البسيطة: 218',
+        options: [
+          'ثلاث مئة وخمسة وأربعون ألفاً ومئتان وثمانية عشر',
+          'ثلاث مئة وخمسة وأربعون ألفاً وثمان مئة واثنا عشر',
+          'ثلاثة آلاف وأربعمئة واثنان وخمسون ومئة وثمانية عشر',
+          'ثلاث مئة وأربعة وخمسون ألفاً ومئتان وثمانية عشر'
+        ],
+        correctIndex: 0,
+        explanation: 'ممتاز! نقرأ منزلة الآلاف أولاً: «ثلاث مئة وخمسة وأربعون ألفاً»، ثم منزلة الوحدات البسيطة: «ومئتان وثمانية عشر».',
+        gentleHint: 'تلميح من «ذكي»: افصل بين المجموعتين؛ الجزء الأيسر هو 345 ألفاً، والجزء الأيمن هو 218.'
+      },
+      {
+        id: 2,
+        skill: 'قراءة وكتابة الأعداد',
+        typeLabel: 'كتابة عدد بالأرقام',
+        prompt: 'اختر الكتابة الصحيحة بالأرقام للعدد: «سبع مئة وثمانية آلاف وأربعة وخمسون».',
+        showcaseNumber: '708 ... 054',
+        showcaseHint: 'انتبه إلى صفر المئات في منزلة الوحدات البسيطة!',
+        options: [
+          '708 540',
+          '708 054',
+          '780 054',
+          '708 450'
+        ],
+        correctIndex: 1,
+        explanation: 'أحسنت يا بطل! «سبع مئة وثمانية آلاف» هي 708، و«أربعة وخمسون» تعني 0 مئات، 5 عشرات، و4 آحاد أي 054، فيصبح العدد 708 054.',
+        gentleHint: 'تلميح من «ذكي»: «أربعة وخمسون» لا تحتوي على مئات، لذا نضع صفراً في مرتبة المئات (054).'
+      },
+      {
+        id: 3,
+        skill: 'التفكيك الجمعي',
+        typeLabel: 'تفكيك جمعي',
+        prompt: 'ما هو التفكيك الجمعي الصحيح للعدد التالي؟',
+        showcaseNumber: '472 681',
+        showcaseHint: 'فكّك كل رقم حسب قيمته المنزلية من اليسار إلى اليمين',
+        options: [
+          '400 000 + 70 000 + 2 000 + 600 + 80 + 1',
+          '40 000 + 7 000 + 200 + 600 + 80 + 1',
+          '400 000 + 70 000 + 20 000 + 600 + 80 + 1',
+          '400 000 + 70 000 + 2 000 + 60 + 8 + 1'
+        ],
+        correctIndex: 0,
+        explanation: 'رائع جداً! 4 في مئات الآلاف = 400 000، 7 في عشرات الآلاف = 70 000، 2 في الآلاف = 2 000، ثم 600 + 80 + 1.',
+        gentleHint: 'تلميح من «ذكي»: تأكد أن الرقم 2 يمثل الآلاف (2 000) وليس عشرات الآلاف.'
+      },
+      {
+        id: 4,
+        skill: 'التفكيك الضربي',
+        typeLabel: 'تفكيك ضربي',
+        prompt: 'أيّ عبارة تمثّل التفكيك الضربي الصحيح للعدد التالي؟',
+        showcaseNumber: '150 306',
+        showcaseHint: 'لاحظ الأصفار في مرتبتَي الآلاف والعشرات',
+        options: [
+          '(1 × 100 000) + (5 × 10 000) + (3 × 100) + 6',
+          '(1 × 100 000) + (5 × 1 000) + (3 × 100) + 6',
+          '(1 × 10 000) + (5 × 1 000) + (3 × 10) + 6',
+          '(1 × 100 000) + (5 × 10 000) + (3 × 10) + 6'
+        ],
+        correctIndex: 0,
+        explanation: 'عمل ذكي للغاية! الرقم 5 في عشرات الآلاف (5 × 10 000)، والرقم 3 في المئات (3 × 100)، والرقم 6 في الآحاد (+ 6).',
+        gentleHint: 'تلميح من «ذكي»: ما منزلة الرقم 5 في العدد 150 306؟ إنها عشرات الآلاف (10 000).'
+      },
+      {
+        id: 5,
+        skill: 'رقم الآلاف vs. عدد الآلاف',
+        typeLabel: 'رقم الآلاف',
+        prompt: 'في العدد المعروض أدناه، ما هو «رقم الآلاف»؟',
+        showcaseNumber: '846 295',
+        showcaseHint: 'الرقم هو خانة واحدة فقط تقع مباشرة في مرتبة الآلاف',
+        options: [
+          '6',
+          '846',
+          '4',
+          '6 000'
+        ],
+        correctIndex: 0,
+        explanation: 'ممتاز! «رقم الآلاف» هو الرقم الموجود مباشرة في مرتبة الآلاف وهو الرقم 6.',
+        gentleHint: 'تلميح من «ذكي»: ابحث عن الخانة التي تمثل الآلاف فقط (آحاد الآلاف) واختر رقماً واحداً.'
+      },
+      {
+        id: 6,
+        skill: 'رقم الآلاف vs. عدد الآلاف',
+        typeLabel: 'عدد الآلاف',
+        prompt: 'في العدد نفسه، ما هو «عدد الآلاف»؟',
+        showcaseNumber: '846 295',
+        showcaseHint: 'تذكّر: «عدد الآلاف» يبدأ من مرتبة الآلاف نحو اليسار!',
+        options: [
+          '6',
+          '846',
+          '84',
+          '295'
+        ],
+        correctIndex: 1,
+        explanation: 'أحسنت يا نجم الرياضيات! «عدد الآلاف» في 846 295 هو 846 لأن العدد يحتوي على 846 ألفاً.',
+        gentleHint: 'تلميح من «ذكي»: خذ الأرقام ابتداءً من مرتبة الآلاف (6) إلى أقصى اليسار (8) لتجد عدد الآلاف.'
+      },
+      {
+        id: 7,
+        skill: 'مقارنة وترتيب الأعداد',
+        typeLabel: 'ترتيب الأعداد',
+        prompt: 'رتّب الأعداد التالية ترتيباً تصاعدياً (من الأصغر إلى الأكبر):',
+        showcaseNumber: '512 400 • 521 040 • 512 040',
+        showcaseHint: 'قارن المنزلة تلو الأخرى بدءاً من اليسار',
+        options: [
+          '512 040 < 512 400 < 521 040',
+          '512 400 < 512 040 < 521 040',
+          '521 040 < 512 400 < 512 040',
+          '512 040 < 521 040 < 512 400'
+        ],
+        correctIndex: 0,
+        explanation: 'رائع! بعد تساوي 5 في مئات الآلاف، نجد 512 ألفاً أصغر من 521 ألفاً، وبين 512 040 و512 400 نجد 040 أصغر من 400.',
+        gentleHint: 'تلميح من «ذكي»: قارن أولاً مئات الآلاف، ثم عشرات الآلاف، ثم الآلاف، ثم المئات.'
+      },
+      {
+        id: 8,
+        skill: 'تحدّي التمييز بين الأعداد',
+        typeLabel: 'اكتشف العدد المقصود',
+        prompt: 'أنا عدد مكون من 6 أرقام: رقم مئات الآلاف هو 9، ورقم عشرات الآلاف هو 0، ورقم الآلاف هو 7، والباقي أصفار. من أكون؟',
+        showcaseNumber: '907 ...',
+        showcaseHint: 'أكمل منزلة الوحدات البسيطة بأصفار!',
+        options: [
+          '907 000',
+          '970 000',
+          '900 700',
+          '907 070'
+        ],
+        correctIndex: 0,
+        explanation: 'يا لك من عبقري! 9 في مئات الآلاف، 0 في عشرات الآلاف، و7 في الآلاف تعطينا 907، ومع أصفار الوحدات البسيطة يصبح العدد 907 000.',
+        gentleHint: 'تلميح من «ذكي»: اكتب منزلة الآلاف أولاً (9 في المئات، 0 في العشرات، 7 في الآحاد) ثم ضع ثلاثة أصفار.'
+      }
+    ];
+
+    // حالة اللعبة الحالية
+    let currentIndex = 0;
+    let score = 0;
+    let stars = 0;
+    let hasAnsweredCurrent = false;
+
+    // مراجع عناصر الواجهة
+    const challengeCounterText = document.getElementById('challengeCounterText');
+    const skillBadge = document.getElementById('skillBadge');
+    const starsCounter = document.getElementById('starsCounter');
+    const scoreCounter = document.getElementById('scoreCounter');
+    const progressBarFill = document.getElementById('progressBarFill');
+
+    const questionCard = document.getElementById('questionCard');
+    const questionTypeLabel = document.getElementById('questionTypeLabel');
+    const questionPrompt = document.getElementById('questionPrompt');
+    const numberShowcase = document.getElementById('numberShowcase');
+    const numberShowcaseValue = document.getElementById('numberShowcaseValue');
+    const numberShowcaseHint = document.getElementById('numberShowcaseHint');
+    const optionsContainer = document.getElementById('optionsContainer');
+
+    const feedbackSection = document.getElementById('feedbackSection');
+    const feedbackIconBox = document.getElementById('feedbackIconBox');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackMessage = document.getElementById('feedbackMessage');
+    const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+
+    const gameStage = document.getElementById('gameStage');
+    const completionCard = document.getElementById('completionCard');
+    const finalStarsText = document.getElementById('finalStarsText');
+    const finalScoreText = document.getElementById('finalScoreText');
+    const completionRobotNote = document.getElementById('completionRobotNote');
+
+    /**
+     * تحديث شريط التقدم والعدادات في الأعلى
+     */
+    function updateHud() {
+      const total = QUESTIONS.length;
+      const currentNum = Math.min(currentIndex + 1, total);
+      challengeCounterText.textContent = `السؤال ${currentNum} من ${total}`;
+      starsCounter.textContent = stars;
+      scoreCounter.textContent = score;
+
+      // حساب نسبة التقدم بناءً على الأسئلة المكتملة أو المرحلة الحالية
+      const progressPercent = hasAnsweredCurrent
+        ? ((currentIndex + 1) / total) * 100
+        : (currentIndex / total) * 100;
+
+      progressBarFill.style.width = `${Math.max(progressPercent, 8)}%`;
+    }
+
+    /**
+     * عرض السؤال الحالي وخياراته
+     */
+    function renderQuestion() {
+      hasAnsweredCurrent = false;
+      const q = QUESTIONS[currentIndex];
+
+      // إعادة تحريك البطاقة بسلاسة
+      questionCard.classList.remove('pop-in');
+      void questionCard.offsetWidth;
+      questionCard.classList.add('pop-in');
+
+      skillBadge.textContent = q.skill;
+      questionTypeLabel.textContent = q.typeLabel;
+      questionPrompt.textContent = q.prompt;
+
+      // إظهار بطاقة عرض العدد إن وجدت
+      if (q.showcaseNumber) {
+        numberShowcase.classList.remove('hidden');
+        numberShowcaseValue.textContent = q.showcaseNumber;
+        numberShowcaseHint.textContent = q.showcaseHint || '';
+      } else {
+        numberShowcase.classList.add('hidden');
+      }
+
+      // إعادة ضبط فقاعة "ذكي" وزر التالي
+      nextQuestionBtn.classList.add('hidden');
+      feedbackSection.className = 'speech-bubble bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-brandGold-main/60 transition-all duration-300';
+      feedbackIconBox.className = 'w-11 h-11 rounded-2xl bg-brandPurple-soft text-brandPurple-main flex items-center justify-center text-xl font-black shrink-0 border border-brandPurple-main/20';
+      feedbackIconBox.textContent = '💡';
+      feedbackTitle.textContent = 'يقول لك «ذكي»:';
+      feedbackMessage.textContent = q.gentleHint || 'اقرأ السؤال بهدوء واختر الإجابة الصحيحة!';
+
+      // إنشاء أزرار الخيارات
+      optionsContainer.innerHTML = '';
+      const optionLetters = ['أ', 'ب', 'ج', 'د'];
+
+      q.options.forEach((optionText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.className = 'option-btn w-full text-right bg-brandCream/70 border-2 border-brandPurple-main/20 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brandGold-main';
+
+        const badge = document.createElement('span');
+        badge.className = 'w-8 h-8 rounded-xl bg-white border border-brandPurple-main/25 text-brandPurple-main font-black text-sm flex items-center justify-center shrink-0';
+        badge.textContent = optionLetters[idx] || (idx + 1);
+
+        const label = document.createElement('span');
+        label.className = 'text-sm sm:text-base font-extrabold text-brandPurple-dark leading-snug num-highlight';
+        label.textContent = optionText;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+
+        btn.addEventListener('click', () => handleOptionSelect(idx, btn));
+        optionsContainer.appendChild(btn);
+      });
+
+      updateHud();
+    }
+
+    /**
+     * معالجة اختيار التلميذ لإحدى الإجابات
+     */
+    function handleOptionSelect(selectedIdx, clickedBtn) {
+      if (hasAnsweredCurrent) return;
+
+      const q = QUESTIONS[currentIndex];
+      const allButtons = optionsContainer.querySelectorAll('button.option-btn');
+      const isCorrect = selectedIdx === q.correctIndex;
+
+      if (isCorrect) {
+        hasAnsweredCurrent = true;
+        score += 10;
+        stars += 1;
+
+        // تعطيل جميع الأزرار وتلوين الإجابة الصحيحة
+        allButtons.forEach((b, i) => {
+          b.disabled = true;
+          b.classList.remove('hover:-translate-y-0.5', 'cursor-pointer');
+          if (i === q.correctIndex) {
+            b.className = 'option-btn w-full text-right bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 shadow-sm';
+            const badge = b.querySelector('span:first-child');
+            if (badge) {
+              badge.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white font-black text-sm flex items-center justify-center shrink-0';
+              badge.textContent = '✓';
+            }
+          } else {
+            b.classList.add('opacity-55');
+          }
+        });
+
+        // تحديث التغذية الراجعة الإيجابية من "ذكي"
+        feedbackSection.className = 'speech-bubble bg-emerald-50/80 rounded-3xl p-4 sm:p-5 shadow-md border-2 border-emerald-400 transition-all duration-300';
+        feedbackIconBox.className = 'w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl font-black shrink-0';
+        feedbackIconBox.textContent = '⭐';
+        feedbackTitle.textContent = 'أحسنت! ربحت نجمة و10 نقاط 🎉';
+        feedbackMessage.textContent = q.explanation;
+
+        // إظهار زر الانتقال للسؤال التالي أو إنهاء المغامرة
+        nextQuestionBtn.textContent = currentIndex === QUESTIONS.length - 1 ? 'إنهاء المغامرة 🏅' : 'السؤال التالي ←';
+        nextQuestionBtn.classList.remove('hidden');
+
+        updateHud();
+      } else {
+        // إجابة غير صحيحة: تشجيع وتلميح لطيف دون إنهاء المحاولة لكي يتعلّم التلميذ
+        clickedBtn.disabled = true;
+        clickedBtn.classList.remove('hover:-translate-y-0.5', 'cursor-pointer');
+        clickedBtn.classList.add('bg-amber-50', 'border-amber-400', 'opacity-70', 'shake-gentle');
+
+        const badge = clickedBtn.querySelector('span:first-child');
+        if (badge) {
+          badge.className = 'w-8 h-8 rounded-xl bg-amber-400 text-brandPurple-dark font-black text-sm flex items-center justify-center shrink-0';
+          badge.textContent = '!';
+        }
+
+        feedbackSection.className = 'speech-bubble bg-amber-50/90 rounded-3xl p-4 sm:p-5 shadow-md border-2 border-amber-400 transition-all duration-300';
+        feedbackIconBox.className = 'w-11 h-11 rounded-2xl bg-amber-400 text-brandPurple-dark flex items-center justify-center text-xl font-black shrink-0';
+        feedbackIconBox.textContent = '🤖';
+        feedbackTitle.textContent = 'محاولة طيبة! جرّب مرة أخرى مع «ذكي»:';
+        feedbackMessage.textContent = q.gentleHint;
+      }
+    }
+
+    /**
+     * الانتقال إلى السؤال التالي أو عرض شاشة الختام
+     */
+    function handleNextQuestion() {
+      if (!hasAnsweredCurrent) return;
+
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showCompletionScreen();
+      }
+    }
+
+    /**
+     * عرض بطاقة الختام والنجوم المكتسبة
+     */
+    function showCompletionScreen() {
+      progressBarFill.style.width = '100%';
+      challengeCounterText.textContent = `اكتملت جميع التحديات (${QUESTIONS.length} / ${QUESTIONS.length})`;
+
+      gameStage.classList.add('hidden');
+      completionCard.classList.remove('hidden');
+
+      finalStarsText.textContent = `${stars} / ${QUESTIONS.length}`;
+      finalScoreText.textContent = `${score} نقطة`;
+
+      if (stars === QUESTIONS.length) {
+        completionRobotNote.textContent = '«ذكي»: علامة كاملة! أنت بطل حقيقي في الأعداد إلى 999 999 ومستعد لكل تحديات القسم!';
+      } else if (stars >= Math.ceil(QUESTIONS.length * 0.7)) {
+        completionRobotNote.textContent = '«ذكي»: أداء رائع جداً! أتقنت معظم المهارات، ويمكنك إعادة اللعب لجمع كل النجوم!';
+      } else {
+        completionRobotNote.textContent = '«ذكي»: بداية موفقة! راجع الشرح بهدوء ثم أعد المغامرة لتصبح أسرع وأدق في الأعداد الكبيرة.';
+      }
+    }
+
+    /**
+     * إعادة تشغيل اللعبة من البداية
+     */
+    function restartGame() {
+      currentIndex = 0;
+      score = 0;
+      stars = 0;
+      hasAnsweredCurrent = false;
+
+      completionCard.classList.add('hidden');
+      gameStage.classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    // تشغيل اللعبة تلقائياً عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestion();
+    });
+  </script>
+</body>
+</html>
+```
